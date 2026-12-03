@@ -1,19 +1,16 @@
-# A Data-Centric Evaluation of Missing-Value Handling Methods
+# B.Sc. Data Science Thesis Experiment
 
-This repository contains the Jupyter Notebook, dataset file, and archived outputs for a bachelor’s thesis experiment evaluating how missing-value handling methods affect supervised classification performance on a Framingham-derived dataset.
+**Thesis:** *A Data-Centric Evaluation of the Impact of Data Quality and Preprocessing on Supervised Machine Learning Performance*  
+**University:** IU International University of Applied Sciences (IU)
 
-The binary target is `TenYearCHD`. The experiment compares five data-handling conditions using Logistic Regression and Random Forest, with a shared five-fold validation design.
-
-## Research question
-
-The experiment examines how classification performance varies across five missing-value handling methods and whether the observed effect differs between two classifiers. The analysis reports multiple complementary performance metrics rather than treating accuracy alone as sufficient.
+This repository contains the Jupyter Notebook and supporting files for the experimental part of this bachelor’s thesis. The experiment evaluates how five missing-value handling methods affect binary classification of the `TenYearCHD` outcome in a Framingham-derived dataset.
 
 ## Repository contents
 
 ```text
 .
 ├── README.md
-├── finalone.ipynb
+├── missing-value_handling_methods_evaluation.ipynb
 ├── framingham_heart_study.csv
 └── old_results/
     ├── framingham_fold_metrics.csv
@@ -21,30 +18,29 @@ The experiment examines how classification performance varies across five missin
     └── framingham_predictions.csv
 ```
 
-`old_results/` contains the CSV outputs from the completed thesis experiment. These are archived results for inspection and comparison; they are not required as input for running the notebook.
+The files in `old_results/` are archived outputs from the completed experiment. They are provided for inspection; the notebook does not read them as inputs.
 
-## Dataset
+## Dataset and attribution
 
-The notebook expects the dataset file to be named:
+The dataset was obtained from Kaggle:
 
+[Framingham Heart Study dataset on Kaggle](https://www.kaggle.com/datasets/noeyislearning/framingham-heart-study)
+
+The Kaggle page identifies the dataset license as [CC0 1.0 Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/). The dataset is used here as a Kaggle-hosted, Framingham-derived dataset; this repository does not claim that the file is the complete original Framingham Heart Study cohort.
+
+The notebook expects the downloaded CSV to be named exactly:
+
+```text
+framingham_heart_study.csv
 ```
-**Dataset:** [Framingham Heart Study](https://www.kaggle.com/datasets/noeyislearning/framingham-heart-study), uploaded by `noeyislearning` on Kaggle. The Kaggle page identifies the dataset license as [CC0 1.0 Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
-```
 
-Place it in the repository’s top-level directory, alongside `finalone.ipynb`. The dataset contains 4,240 records and 16 columns: 15 predictors and the binary outcome `TenYearCHD`.
+Place it in the same working folder as the notebook. The dataset contains 4,240 rows and 16 columns: 15 predictors and the binary target `TenYearCHD`. The target is kept separate from the predictors and is not imputed.
 
-The target variable is kept separate from the predictors and is not imputed. The analysis uses the dataset as provided; it does not claim that the file represents the complete original Framingham Heart Study cohort.
-
-**Dataset provenance and terms:**  
-- Original source: **[Insert the exact dataset source and citation]**
-- Source URL: **[Insert the exact URL, if applicable]**
-- License or redistribution terms: **[Insert the verified terms]**
-
-Please retain the dataset’s required attribution and comply with its redistribution terms. Do not redistribute the dataset or derived prediction records unless the applicable terms and university requirements permit it.
+The dataset’s CC0 status is separate from the license for the notebook and other code in this repository. Please refer to the repository’s `LICENSE` file, if present, for the code license.
 
 ## Experimental design
 
-The notebook compares these five handling conditions:
+The notebook compares five missing-value handling conditions:
 
 1. Complete-case analysis
 2. Mean imputation
@@ -52,25 +48,15 @@ The notebook compares these five handling conditions:
 4. K-nearest-neighbours (KNN) imputation
 5. MissForest imputation
 
-Each condition is evaluated with:
+Each condition is evaluated with two classifiers: Logistic Regression and Random Forest.
 
-- Logistic Regression
-- Random Forest
+The notebook creates stratified five-fold validation splits from the 3,658 participants with complete predictor data. The same held-out participants are used across all handling conditions. Complete-case training uses only the remaining complete records; the imputation conditions retain incomplete non-validation records. Imputers and feature transformations are fitted using training data only, then applied to the training and validation data.
 
-The notebook creates stratified five-fold splits from the 3,658 records with complete predictor data. The same held-out participants are used for validation across all handling conditions, allowing the conditions to be compared on a shared validation cohort.
+The results therefore compare the specified handling procedures on a shared validation cohort. The training sample sizes are not identical between complete-case analysis and the imputation methods.
 
-The training data differ by condition: complete-case analysis uses only complete training records, while the imputation conditions retain incomplete non-validation records. Imputers and feature transformations are fitted on training data only, then applied to training and validation data. The target is not used as an imputation input.
+## Evaluation measures
 
-The experiment therefore compares the specified procedures under a common validation cohort; it does not make the training datasets identical across conditions.
-
-## Models and evaluation
-
-The notebook uses fixed model configurations rather than tuning each handling condition separately:
-
-- **Logistic Regression:** `max_iter = 2000`, `class_weight = "balanced"`
-- **Random Forest:** 300 trees, `class_weight = "balanced"`, `random_state = 42`
-
-The notebook evaluates each model using:
+The notebook calculates these seven metrics for each fold:
 
 - Accuracy
 - Balanced accuracy
@@ -80,78 +66,90 @@ The notebook evaluates each model using:
 - ROC-AUC
 - Average precision
 
-The seven metrics are calculated for each fold and summarized across the five folds using the mean and sample standard deviation. Probability-based metrics use the predicted probability for class 1; the other listed metrics use predicted class labels.
+The summary file reports the mean and sample standard deviation across the five folds for each method–classifier combination. ROC-AUC and average precision use predicted probabilities for class 1; the other listed measures use predicted class labels.
 
 ## Archived output files
 
-The `old_results/` folder contains the outputs from the completed experiment:
-
 ### `framingham_fold_metrics.csv`
 
-Contains 50 rows of fold-level metrics, excluding the header:
-
-- 5 handling methods
-- 5 folds per method
-- 2 classifiers
-
-This file provides the fold-level results underlying the summary statistics.
+Contains 50 fold-level records, excluding the header: five methods × five folds × two classifiers. This file contains the individual fold metrics used to calculate the summary statistics.
 
 ### `framingham_results_summary.csv`
 
-Contains 10 rows of method–classifier summaries, excluding the header:
-
-- 5 handling methods
-- 2 classifiers
-
-Each row reports the mean and sample standard deviation of the seven evaluation metrics across folds. This is the compact results table used for interpretation.
+Contains 10 method–classifier records, excluding the header: five methods × two classifiers. It reports the mean and sample standard deviation of each evaluation metric across folds.
 
 ### `framingham_predictions.csv`
 
-Contains 36,580 rows of participant-level out-of-fold predictions, excluding the header:
+Contains 36,580 out-of-fold prediction records, excluding the header: 3,658 validation participants × 10 method–classifier combinations. Columns include the method, classifier, fold, dataset row position, true label, predicted label, and predicted probability for class 1.
 
-- 3,658 validation participants
-- 10 method–classifier combinations
+These are repeated predictions for the same validation participants across experimental conditions—not 36,580 unique participants. The `row_position` column relates a prediction to the corresponding row order in the dataset.
 
-The file includes the handling method, classifier, fold, dataset row position, true class label, predicted class label, and predicted probability for class 1. The row position links each prediction to the corresponding record order in the dataset. These rows are repeated evaluations of participants across experimental conditions; they are not 36,580 unique participants.
+## Software and installation
 
-## Software requirements
+The notebook was run in a Python 3.13 environment. For the closest reproduction, use Python 3.13 and install packages into the same environment selected as the notebook’s Jupyter kernel.
 
-The notebook uses Python and the following main packages:
+The notebook uses Python packages including:
 
 - NumPy
 - pandas
 - scikit-learn
 - MissForest
-- Jupyter Notebook or JupyterLab
+- LightGBM
+- tqdm
+- Jupyter and the IPython kernel
 
-MissForest is imported from the `missforest` Python package. The notebook specifies installation of version `4.2.3`. Install the packages in the Python environment used by your Jupyter kernel. For example:
+The notebook includes a setup cell that installs the MissForest package and its additional dependencies:
 
-```bash
-python -m pip install numpy pandas scikit-learn jupyter
-python -m pip install MissForest==4.2.3
+```python
+%pip install "MissForest==4.2.3" lightgbm tqdm
 ```
 
-For the most reproducible setup, use the same Python and package versions as the original experiment. Record the tested environment in a `requirements.txt` file or environment file before archiving the repository; the commands above do not pin every dependency version.
+Run that cell in the notebook before the MissForest import cell. `%pip` is intentional: it installs into the Python environment used by the active notebook kernel. After installing or changing packages, restart the kernel and run the notebook cells from the beginning.
 
-## Running the notebook
+### Creating an environment on Windows
 
-1. Clone or download this repository.
-2. Confirm that `framingham_heart_study.csv` is in the repository’s top-level directory.
-3. Create and activate a Python environment, then install the required packages.
-4. Start Jupyter Notebook or JupyterLab from the repository directory.
-5. Open `finalone.ipynb`, select the environment’s kernel, and run the notebook cells in order.
+From PowerShell in the repository folder:
 
-The full experiment runs five handling methods across five folds and two classifiers. MissForest may take longer than the simpler imputation methods.
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install numpy pandas scikit-learn jupyter ipykernel "MissForest==4.2.3" lightgbm tqdm
+.\.venv\Scripts\python.exe -m ipykernel install --user --name framingham-thesis --display-name "Python (Framingham thesis)"
+```
 
-The notebook writes newly generated CSV files to its current working directory using the filenames `framingham_fold_metrics.csv`, `framingham_predictions.csv`, and `framingham_results_summary.csv`. The archived files in `old_results/` are separate and are not overwritten by this default output behavior. If you change the notebook’s output paths, take care not to overwrite the archived results unintentionally.
+In VS Code, install the **Python** and **Jupyter** extensions if they are not already installed. Open the notebook, select the kernel named **Python (Framingham thesis)**, and run the cells in order. The selected kernel must be the same environment where the packages were installed.
+
+The notebook’s saved installation output records Python 3.13, MissForest 4.2.3, LightGBM 4.7.0, tqdm 4.70.1, NumPy 2.3.3, and SciPy 1.16.2. Exact versions for every dependency, including pandas and scikit-learn, were not recorded; therefore, this repository does not claim a fully version-locked software environment.
+
+## Troubleshooting
+
+### `FileNotFoundError` for the dataset
+
+Check that the CSV is named exactly `framingham_heart_study.csv` and is in the notebook’s working folder. The notebook prints the resolved dataset path; use that output to check which folder it is searching.
+
+### `ModuleNotFoundError` for `missforest`, LightGBM, or `tqdm`
+
+Run the notebook’s installation cell:
+
+```python
+%pip install "MissForest==4.2.3" lightgbm tqdm
+```
+
+Then restart the notebook kernel and run the cells again. In VS Code, confirm that the selected notebook kernel is the same environment into which the packages were installed. Installing packages into one Python interpreter and running the notebook with another is a common cause of this error.
+
+### The experiment takes time to run
+
+The notebook evaluates five handling methods across five folds and two classifiers. MissForest is more computationally intensive than the simple statistical imputers, so a longer runtime is expected.
+
+## Running the experiment
+
+1. Download or clone this repository.
+2. Put `framingham_heart_study.csv` beside `missing-value_handling_methods_evaluation.ipynb`.
+3. Install the software dependencies and select the matching Python kernel.
+4. Run the notebook cells in order.
+
+The notebook writes the three generated CSV files to its current working directory. The archived copies in `old_results/` are separate; rerunning the notebook does not target that subfolder.
 
 ## Scope and limitations
 
-This experiment evaluates predictive performance for one Framingham-derived dataset, one binary target, five predefined data-handling conditions, two classifiers, and one fixed validation protocol. It does not establish causal relationships, clinical validity, or suitability for clinical decision-making. Its findings should not be assumed to generalize automatically to other datasets, target definitions, missingness patterns, or modelling choices.
-
-## Citation
-
-If you use or refer to this experiment, cite the thesis and dataset source:
-
-- Thesis: **[Insert the final thesis citation once available]**
-- Dataset: **[Insert the verified dataset citation]**
+This experiment evaluates one Kaggle-hosted Framingham-derived dataset, one binary target, five predefined missing-value handling conditions, two classifiers, and one five-fold validation protocol. It does not establish causal effects, clinical validity, or suitability for clinical decision-making. Results should not be assumed to generalize automatically to other datasets, target definitions, missingness patterns, or modelling choices.
