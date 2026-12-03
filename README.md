@@ -104,32 +104,19 @@ These are repeated predictions for the same held-out participants across the exp
 
 ## Software and setup
 
-The notebook is created in Visual Studio code in a Python 3.13 environment. If you do not have a different working enviroment as this, then please install Visual Studio code and Python 3.13 in your computer.
+The notebook was developed in **Visual Studio Code** using **Python 3.13**. Before running it for the first time, open Command Prompt and install the packages used in the earlier notebook cells:
 
-The notebook imports `pandas` and `scikit-learn` before its MissForest installation cell. These packages must therefore already be available in the Python environment selected for the notebook. The notebook’s own installation cell is in Layer 4, step 20, and runs:
-
-```python
-%pip install "MissForest==4.2.3" lightgbm tqdm
+```bash
+pip install pandas scikit-learn
 ```
-
-Run that cell in the notebook. `%pip` installs packages into the environment used by the active Jupyter kernel. The saved output records MissForest 4.2.3, LightGBM 4.7.0, tqdm 4.70.1, NumPy 2.3.3, and SciPy 1.16.2. It reports that those packages were already installed in that environment.
-
-**If `pandas` or `scikit-learn` is missing** from the selected kernel, the notebook’s Layer 4 installation cell will not fix that because it imports those libraries earlier. Install missing packages into the same active notebook kernel before running from the beginning:
-
-```python
-%pip install pandas scikit-learn
-```
-
-After installing packages, restart the kernel if prompted, then run the notebook cells from the beginning. In VS Code, confirm that the selected notebook kernel is the Python environment where the packages are installed.
-
-No separate virtual environment or GPU setup is specified by the notebook.
 
 ## Running the notebook
 
-1. Open `missing-value_handling_methods_evaluation.ipynb` in VS Code or another Jupyter-compatible environment.
-2. Select a Python kernel that has the required packages installed.
-3. Ensure `framingham_heart_study.csv` is in the notebook’s working folder.
-4. Run the cells in order, from the beginning through the final Layer 4 completion checks.
+1. Download the GitHub repository to your computer.
+2. Open the downloaded project folder in Visual Studio Code.
+3. Open `missing-value_handling_methods_evaluation.ipynb`.
+4. Select the **Python 3.13** kernel.
+5. Run the notebook cells in order, from the beginning to the end. When you reach **Layer 4, Step 20**, the notebook installs MissForest 4.2.3, LightGBM, and tqdm. Allow that cell to finish, then continue running the remaining cells in order.
 
 The experiment evaluates five handling methods × five folds × two classifiers. The saved completion output reports 50 fold-metric rows, 10 method–classifier summaries, and 36,580 prediction rows. It also confirms that the three CSV files were saved.
 
