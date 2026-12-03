@@ -1,4 +1,4 @@
-# A Data-Centric Evaluation of the Impact of Data Quality and Preprocessing on Supervised Machine Learning Performance
+# A Data-Centric Evaluation of Missing-Value Handling Methods for Heart Disease Classification
 
 **Degree:** B.Sc. Data Science  
 **University:** IU International University of Applied Sciences (IU)  
@@ -14,7 +14,7 @@ This experiment evaluates how five missing-value handling methods affect binary 
 
 The notebook uses stratified five-fold validation, with the same 3,658 complete-case participants held out across all conditions. Imputers and feature transformations are fitted on training data only. Results include seven performance measures, fold-level metrics, an aggregated summary, and participant-level out-of-fold predictions.
 
-In the saved results, the missing-value handling methods produce relatively small differences within each classifier family; KNN and MissForest do not consistently outperform simpler methods. Logistic Regression has balanced accuracy between 0.668 and 0.672 and recall between 0.665 and 0.671. Random Forest has higher accuracy, between 0.847 and 0.850, but balanced accuracy between 0.509 and 0.512 and recall between 0.023 and 0.029. This illustrates why accuracy alone is not sufficient to describe performance on this imbalanced outcome.
+In the saved results, the missing-value handling methods produce relatively small differences within each classifier family; KNN and MissForest do not consistently outperform simpler methods. Logistic Regression has balanced accuracy between 0.671 and 0.672 and recall between 0.668 and 0.671. Random Forest has higher accuracy, between 0.847 and 0.849, but balanced accuracy between 0.511 and 0.514 and recall between 0.027 and 0.032. This illustrates why accuracy alone is not sufficient to describe performance on this imbalanced outcome.
 
 ## Repository contents
 
@@ -39,13 +39,13 @@ The dataset was obtained from Kaggle:
 
 The Kaggle page identifies its license as [CC0 1.0 Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).
 
-The dataset is included in this repository and is also available from the Kaggle source above. The notebook expects the file to be named exactly:
+The dataset is already included in this repository and is also available from the Kaggle source above. The notebook expects the file to be named exactly:
 
 ```text
 framingham_heart_study.csv
 ```
 
-Place the dataset in the notebook’s working folder. The notebook checks for this filename and reports the resolved path when it loads the file.
+The notebook checks for this filename and reports the resolved path when it loads the file.
 
 The dataset contains 4,240 rows and 16 columns: 15 predictors and the binary target `TenYearCHD`. The target is kept separate from the predictors and is not imputed. This project uses the Kaggle-hosted dataset; it does not claim that this file is the complete original Framingham Heart Study cohort.
 
@@ -104,7 +104,7 @@ These are repeated predictions for the same held-out participants across the exp
 
 ## Software and setup
 
-The notebook metadata specifies a **Python 3** kernel. The saved output from the notebook’s package-installation cell shows it running in a Python 3.13 environment. The notebook does not pin every package to an exact version, so the environment is not fully version-locked.
+The notebook is created in Visual Studio code in a Python 3.13 environment. If you do not have a different working enviroment as this, then please install Visual Studio code and Python 3.13 in your computer.
 
 The notebook imports `pandas` and `scikit-learn` before its MissForest installation cell. These packages must therefore already be available in the Python environment selected for the notebook. The notebook’s own installation cell is in Layer 4, step 20, and runs:
 
@@ -155,4 +155,4 @@ This experiment uses the Kaggle-hosted dataset linked above and open-source Pyth
 
 The Kaggle dataset page identifies the dataset as CC0 1.0. That dataset license is separate from the license for this repository’s notebook and code.
 
-**Repository code license:** No separate license for the notebook or code is specified here. Add a repository `LICENSE` file only after choosing the terms under which you want others to reuse your code.
+**Repository code license:** MIT
