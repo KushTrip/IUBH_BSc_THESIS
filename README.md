@@ -104,7 +104,7 @@ These are repeated predictions for the same held-out participants across the exp
 
 ## Software and setup
 
-The notebook was developed in **Visual Studio Code** using a **Python 3.13** environment."If not already installed, download and install Python 3.13. If you don't already have a preferred IDE or code editor, downloading and installing Visual Studio Code is highly recommended.
+The notebook was developed in **Visual Studio Code** using a **Python 3.13** environment.If not already installed, download and install Python 3.13. If you don't already have a preferred IDE or code editor, downloading and installing Visual Studio Code is highly recommended.
 
 The notebook uses pandas and scikit-learn in earlier cells, before its package-installation cell. Therefore, these two packages must already be installed in your computer before running the notebook from the beginning.
 
