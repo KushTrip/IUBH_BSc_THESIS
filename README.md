@@ -29,7 +29,7 @@ In the saved results, the missing-value handling methods produce relatively smal
     └── framingham_predictions.csv
 ```
 
-The three files in `old_results/` are archived outputs from the completed experiment. The notebook does not read them as inputs; a new run writes output CSVs to its current working directory.
+The three files in `old_results/` are archived outputs from the author's completed experiment. When the the code is run new, it writes new output CSVs to this current working directory.
 
 ## Dataset and source
 
@@ -104,7 +104,11 @@ These are repeated predictions for the same held-out participants across the exp
 
 ## Software and setup
 
-The notebook was developed in **Visual Studio Code** using **Python 3.13**. Before running it for the first time, open Command Prompt and install the packages used in the earlier notebook cells:
+The notebook was developed in **Visual Studio Code** using a **Python 3.13** environment."If not already installed, download and install Python 3.13. If you don't already have a preferred IDE or code editor, downloading and installing Visual Studio Code is highly recommended.
+
+The notebook uses pandas and scikit-learn in earlier cells, before its package-installation cell. Therefore, these two packages must already be installed in your computer before running the notebook from the beginning.
+
+If pandas or scikit-learn is not already installed, open Command Prompt and install the packages used in the earlier notebook cells:
 
 ```bash
 pip install pandas scikit-learn
@@ -113,11 +117,12 @@ pip install pandas scikit-learn
 ## Running the notebook
 
 1. Download the GitHub repository to your computer.
-2. Open the downloaded project folder in Visual Studio Code.
+2. Open the downloaded project folder in Visual Studio Code or an IDE of your preference.
 3. Open `missing-value_handling_methods_evaluation.ipynb`.
 4. Select the **Python 3.13** kernel.
 5. Run the notebook cells in order, from the beginning to the end. When you reach **Layer 4, Step 20**, the notebook installs MissForest 4.2.3, LightGBM, and tqdm. Allow that cell to finish, then continue running the remaining cells in order.
 
+**Notice:** Executing the cell number ""25.Run the 10 condition experiment"" may take around 5-10 minutes given your computer's processsing speed.
 The experiment evaluates five handling methods × five folds × two classifiers. The saved completion output reports 50 fold-metric rows, 10 method–classifier summaries, and 36,580 prediction rows. It also confirms that the three CSV files were saved.
 
 The notebook saves new output files to its current working directory using these names:
@@ -128,7 +133,7 @@ framingham_predictions.csv
 framingham_results_summary.csv
 ```
 
-The existing archived copies are in `old_results/`; the notebook’s save commands do not specify that subfolder.
+The existing archived copies of the author of this experiment are in `old_results/`; the notebook’s save commands do not specify that subfolder.
 
 ## Scope and limitations
 
