@@ -8,7 +8,7 @@
 
 This repository contains the experiment notebook and files for the bachelor’s thesis. The notebook’s experiment title is **“A Data-Centric Evaluation of Missing-Value Handling Methods for Heart Disease Classification.”**
 
-## Project overview
+## 1. Project overview
 
 This experiment evaluates how five missing-value handling methods affect binary classification of the `TenYearCHD` outcome in a Kaggle-hosted, Framingham-derived dataset. It compares complete-case analysis, mean imputation, median imputation, K-nearest-neighbours (KNN) imputation, and MissForest using Logistic Regression and Random Forest.
 
@@ -16,7 +16,7 @@ The notebook uses stratified five-fold validation, with the same 3,658 complete-
 
 In the saved results, the missing-value handling methods produce relatively small differences within each classifier family; KNN and MissForest do not consistently outperform simpler methods. Logistic Regression has balanced accuracy between 0.671 and 0.672 and recall between 0.668 and 0.671. Random Forest has higher accuracy, between 0.847 and 0.849, but balanced accuracy between 0.511 and 0.514 and recall between 0.027 and 0.032. This illustrates why accuracy alone is not sufficient to describe performance on this imbalanced outcome.
 
-## Repository contents
+## 2. Repository contents
 
 ```text
 .
@@ -31,7 +31,7 @@ In the saved results, the missing-value handling methods produce relatively smal
 
 The three files in `old_results/` are archived outputs from the author's completed experiment. When the the code is run new, it writes new output CSVs to this current working directory.
 
-## Dataset and source
+## 3. Dataset and source
 
 The dataset was obtained from Kaggle:
 
@@ -49,7 +49,7 @@ The notebook checks for this filename and reports the resolved path when it load
 
 The dataset contains 4,240 rows and 16 columns: 15 predictors and the binary target `TenYearCHD`. The target is kept separate from the predictors and is not imputed. This project uses the Kaggle-hosted dataset; it does not claim that this file is the complete original Framingham Heart Study cohort.
 
-## Experimental design
+## 4. Experimental design
 
 The five handling conditions are:
 
@@ -70,7 +70,7 @@ For complete-case analysis, incomplete training records are excluded. For the im
 
 Consequently, the validation cohort is shared, but the training sample sizes differ between complete-case analysis and the imputation methods.
 
-## Evaluation measures
+## 5. Evaluation measures
 
 The notebook calculates these seven metrics for every method, fold, and classifier:
 
@@ -86,7 +86,7 @@ Predicted class labels are used for accuracy, balanced accuracy, precision, reca
 
 The summary reports the mean and sample standard deviation across the five folds for each method–classifier combination.
 
-## Archived output files
+## 6. Archived output files
 
 ### `framingham_fold_metrics.csv`
 
@@ -102,7 +102,7 @@ Contains 36,580 out-of-fold prediction records, excluding the header: 3,658 held
 
 These are repeated predictions for the same held-out participants across the experiment’s conditions, not 36,580 unique participants. `row_position` refers to the participant’s row position in the dataset.
 
-## Software and setup
+## 7. Software and setup
 
 The notebook was developed in **Visual Studio Code** using a **Python 3.13** environment.If not already installed, download and install Python 3.13. If you don't already have a preferred IDE or code editor, downloading and installing Visual Studio Code is highly recommended.
 
@@ -114,7 +114,7 @@ If pandas or scikit-learn is not already installed, open Command Prompt and inst
 pip install pandas scikit-learn
 ```
 
-## Running the notebook
+## 8. Running the notebook
 
 1. Download the GitHub repository to your computer.
 2. Open the downloaded project folder in Visual Studio Code or an IDE of your preference.
@@ -135,15 +135,15 @@ framingham_results_summary.csv
 
 The existing archived copies of the author of this experiment are in `old_results/`; the notebook’s save commands do not specify that subfolder.
 
-## Scope and limitations
+## 9. Scope and limitations
 
 The experiment is limited to one Kaggle-hosted Framingham-derived dataset, one binary target, five predefined missing-value handling conditions, two classifiers, and one five-fold validation protocol. It does not establish causal effects, clinical validity, or suitability for clinical decision-making. The results should not be assumed to generalize automatically to other datasets, outcomes, missingness patterns, or modelling choices.
 
-## Acknowledgments
+## 10. Acknowledgments
 
 This experiment uses the Kaggle-hosted dataset linked above and open-source Python packages, including pandas, scikit-learn, and MissForest. The thesis provides the academic discussion and citations for the methods and software used.
 
-## License
+## 11. License
 
 The Kaggle dataset page identifies the dataset as CC0 1.0. That dataset license is separate from the license for this repository’s notebook and code.
 
